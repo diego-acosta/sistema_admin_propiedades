@@ -12,6 +12,8 @@ from view.login_frame import LoginFrame
 from view.dashboard_frame import DashboardFrame
 from view.users_frame import UsersFrame
 from view.clients_frame import ClientsFrame
+from view.properties_frame import PropertiesFrame
+from view.loteos_frame import LoteosFrame
 
 
 def _apply_theme(root: tk.Tk) -> None:
@@ -52,6 +54,8 @@ def main() -> None:
     fm.register("DashboardFrame", DashboardFrame)
     fm.register("UsersFrame", UsersFrame)
     fm.register("ClientsFrame", ClientsFrame)
+    fm.register("PropertiesFrame", PropertiesFrame)
+    fm.register("LoteosFrame", LoteosFrame)
 
     fm.push("LoginFrame")
     root.mainloop()

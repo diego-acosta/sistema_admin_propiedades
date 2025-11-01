@@ -33,8 +33,22 @@ class DashboardFrame(ttk.Frame):
         btn_clients = ttk.Button(container, text="Clientes", command=lambda: self.frame_manager.push("ClientsFrame"))
         btn_clients.grid(column=0, row=2, sticky="w", pady=4)
 
+        btn_props = ttk.Button(
+            container,
+            text="Propiedades",
+            command=lambda: self.frame_manager.push("PropertiesFrame"),
+        )
+        btn_props.grid(column=0, row=3, sticky="w", pady=4)
+
+        btn_loteos = ttk.Button(
+            container,
+            text="Loteos",
+            command=lambda: self.frame_manager.push("LoteosFrame"),
+        )
+        btn_loteos.grid(column=0, row=4, sticky="w", pady=4)
+
         btn_logout = ttk.Button(container, text="Salir", command=self._logout)
-        btn_logout.grid(column=0, row=3, sticky="w", pady=10)
+        btn_logout.grid(column=0, row=5, sticky="w", pady=10)
 
     def on_show(self, user: Optional[User] = None) -> None:
         if user is not None:

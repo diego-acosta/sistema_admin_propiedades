@@ -70,14 +70,20 @@ class ClientsFrame(ttk.Frame):
         for c in cols:
             self.tree.heading(c, text=c)
             self.tree.column(c, width=120, anchor="center")
+            try:
+                self.tree.column(c, stretch=True)
+            except Exception:
+                pass
         self.tree.column("nombre", width=160, anchor="w")
         self.tree.column("direccion", width=200, anchor="w")
         self.tree.column("created_at", width=180, anchor="center")
 
         vsb = ttk.Scrollbar(list_frame, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscroll=vsb.set)
+        hsb = ttk.Scrollbar(list_frame, orient="horizontal", command=self.tree.xview)
+        self.tree.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
         self.tree.grid(column=0, row=0, sticky="nsew")
         vsb.grid(column=1, row=0, sticky="ns")
+        hsb.grid(column=0, row=1, sticky="ew")
         try:
             self.tree.tag_configure("odd", background="#f7f7f7")
             self.tree.tag_configure("even", background="#ffffff")
